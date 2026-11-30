@@ -61,9 +61,13 @@ public class ReservationService {
         return reservationRepository.findByEventId(eventId).stream().map(this::mapToResponse).toList();
     }
 
-    public ReservationResponse cancelReservation(String reservationId) {
+    public ReservationResponse cancelReservation(String reservationId, String userId) {
         Reservation reservation = reservationRepository.findById(reservationId)
                 .orElseThrow(() -> new ApiException("Reservation not found"));
+
+        if (!reservation.getUserId().equals(userId)) {
+            throw new ApiException("Reservation not found");
+        }
 
         if (reservation.getStatus() == ReservationStatus.CANCELLED) {
             throw new ApiException("Reservation is already cancelled");

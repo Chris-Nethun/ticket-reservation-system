@@ -22,12 +22,10 @@ public class EventService {
         Event event = new Event();
         event.setName(request.name());
         event.setVenue(request.venue());
-        event.setDate(request.date());
+        event.setEventDate(request.eventDate());
         event.setTotalSeats(request.totalSeats());
         event.setAvailableSeats(request.totalSeats());
         event.setTicketPrice(request.ticketPrice());
-        event.setOrganizer(request.organizer());
-
         Event saved = eventRepository.save(event);
         return mapToResponse(saved);
     }
@@ -48,11 +46,9 @@ public class EventService {
 
         event.setName(request.name());
         event.setVenue(request.venue());
-        event.setDate(request.date());
+        event.setEventDate(request.eventDate());
         event.setTotalSeats(request.totalSeats());
         event.setTicketPrice(request.ticketPrice());
-        event.setOrganizer(request.organizer());
-
         if (event.getAvailableSeats() > request.totalSeats()) {
             event.setAvailableSeats(request.totalSeats());
         }
@@ -73,11 +69,10 @@ public class EventService {
                 event.getId(),
                 event.getName(),
                 event.getVenue(),
-                event.getDate(),
+                event.getEventDate(),
                 event.getTotalSeats(),
                 event.getAvailableSeats(),
-                event.getTicketPrice(),
-                event.getOrganizer()
+                event.getTicketPrice()
         );
     }
 }

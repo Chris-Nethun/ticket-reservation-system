@@ -7,10 +7,9 @@ public record EventResponse(
         String id,
         String name,
         String venue,
-        LocalDate date,
+        LocalDate eventDate,
         int totalSeats,
         int availableSeats,
-        BigDecimal ticketPrice,
-        String organizer
+        BigDecimal ticketPrice
 ) {
 }

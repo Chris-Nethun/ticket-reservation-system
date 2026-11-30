@@ -46,21 +46,19 @@ public class DataLoader implements CommandLineRunner {
             Event event1 = new Event();
             event1.setName("Spring Boot Workshop");
             event1.setVenue("Colombo 07");
-            event1.setDate(LocalDate.now().plusDays(10));
+            event1.setEventDate(LocalDate.now().plusDays(10));
             event1.setTotalSeats(100);
             event1.setAvailableSeats(100);
             event1.setTicketPrice(new BigDecimal("1500.00"));
-            event1.setOrganizer("organizer");
             eventRepository.save(event1);
 
             Event event2 = new Event();
             event2.setName("Tech Meetup");
             event2.setVenue("Kandy");
-            event2.setDate(LocalDate.now().plusDays(20));
+            event2.setEventDate(LocalDate.now().plusDays(20));
             event2.setTotalSeats(80);
             event2.setAvailableSeats(80);
             event2.setTicketPrice(new BigDecimal("1200.00"));
-            event2.setOrganizer("organizer");
             eventRepository.save(event2);
         }
     }

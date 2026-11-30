@@ -1,0 +1,24 @@
+$kind: http-request
+name: ""
+url: http://localhost:8081/api/reservations
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \r
+
+    \ \"eventId\": \"6b0c6b47bbf3e636d1dc71d4\",\r
+
+    \ \"seats\": 2\r
+
+    }\r
+
+    \r
+
+    \r\n"
+auth:
+  type: bearer
+  credentials:
+    token: 6b0c68d6f2c31a1523f24aa1
+order: 1000
