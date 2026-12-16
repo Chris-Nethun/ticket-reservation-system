@@ -10,6 +10,7 @@ public record EventResponse(
         LocalDate eventDate,
         int totalSeats,
         int availableSeats,
-        BigDecimal ticketPrice
+        BigDecimal ticketPrice,
+        String organizerId
 ) {
 }
