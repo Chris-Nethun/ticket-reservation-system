@@ -8,4 +8,6 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface EventRepository extends MongoRepository<Event, String> {
     List<Event> findByNameContainingIgnoreCase(String name);
+    List<Event> findByNameContainingIgnoreCaseOrVenueContainingIgnoreCase(String name, String venue);
+    List<Event> findByOrganizerId(String organizerId);
 }

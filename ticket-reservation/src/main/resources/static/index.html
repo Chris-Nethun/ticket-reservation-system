@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4f46e5">
+  <title>TicketHub</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="TicketHub home"><span class="brand-mark">T</span> TicketHub</a>
+    <div id="account" class="account hidden"></div>
+  </header>
+
+  <main>
+    <section id="auth-view" class="auth-layout">
+      <div class="intro">
+        <p class="eyebrow">YOUR NEXT GREAT NIGHT OUT</p>
+        <h1>Find your next<br><span>live experience.</span></h1>
+        <p>Discover events, reserve your seats, and keep every ticket in one place.</p>
+        <div class="intro-note"><span>✦</span> Events, bookings and good memories.</div>
+      </div>
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-auth-mode="login">Sign in</button>
+          <button class="auth-tab" data-auth-mode="register">Create account</button>
+        </div>
+        <form id="auth-form">
+          <h2 id="auth-title">Welcome back</h2>
+          <p id="auth-description" class="muted">Sign in to browse and book events.</p>
+          <label id="full-name-field" class="hidden">Full name
+            <input name="fullName" autocomplete="name" maxlength="100">
+          </label>
+          <label>Username
+            <input name="username" autocomplete="username" required maxlength="60">
+          </label>
+          <label>Password
+            <input name="password" type="password" autocomplete="current-password" required minlength="6">
+          </label>
+          <button class="button primary wide" type="submit" id="auth-submit">Sign in</button>
+          <p id="auth-message" class="form-message" role="status"></p>
+        </form>
+        <div class="demo-box">
+          <span class="muted">Demo accounts</span>
+          <button type="button" class="demo-button" data-username="admin" data-password="admin123">Admin</button>
+          <button type="button" class="demo-button" data-username="organizer" data-password="org123">Organizer</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="app-view" class="hidden">
+      <nav class="tabs" aria-label="Application sections">
+        <button class="tab active" data-view="events">◈ <span>Events</span></button>
+        <button class="tab" data-view="reservations">▤ <span>Reservations</span></button>
+        <button class="tab" data-view="jwt">⌘ <span>JWT inspector</span></button>
+        <button class="tab hidden" id="admin-tab" data-view="admin">⚙ <span>Admin</span></button>
+      </nav>
+      <div id="notice" class="notice hidden" role="status"></div>
+      <section id="events-view" class="content-view">
+        <div class="page-heading">
+          <div><p class="eyebrow">DISCOVER</p><h1>Upcoming events</h1><p class="muted">Find the right event and save your seat.</p></div>
+          <button id="new-event" class="button primary hidden">＋ New event</button>
+        </div>
+        <form id="search-form" class="search-bar">
+          <input name="keyword" aria-label="Search events" placeholder="Search events or venues...">
+          <button class="button secondary" type="submit">Search</button>
+        </form>
+        <div id="events-list" class="event-grid"></div>
+      </section>
+      <section id="reservations-view" class="content-view hidden">
+        <div class="page-heading"><div><p class="eyebrow">YOUR TICKETS</p><h1 id="reservations-heading">Reservations</h1><p class="muted">Manage confirmed bookings.</p></div></div>
+        <div id="reservations-list" class="reservation-list"></div>
+      </section>
+      <section id="jwt-view" class="content-view hidden">
+        <div class="page-heading"><div><p class="eyebrow">SECURITY TOOL</p><h1>JWT inspector</h1><p class="muted">Decode the token payload or alter a copy to see signature validation fail.</p></div></div>
+        <div class="panel jwt-panel">
+          <label>Current access token<textarea id="token-value" rows="5" readonly></textarea></label>
+          <div class="button-row">
+            <button id="decode-token" class="button secondary">Decode payload</button>
+            <button id="tamper-token" class="button secondary">Test a tampered token</button>
+          </div>
+          <pre id="jwt-output" class="jwt-output">Your decoded token details will appear here.</pre>
+          <p class="muted small">A JWT signature protects its claims. Editing a claim changes the signed content, so the server rejects the modified token.</p>
+        </div>
+      </section>
+      <section id="admin-view" class="content-view hidden">
+        <div class="page-heading"><div><p class="eyebrow">CONTROL CENTER</p><h1>Administration</h1><p class="muted">Review system activity and manage accounts.</p></div></div>
+        <div id="stats-list" class="stats-grid"></div>
+        <div class="section-heading"><div><h2>Users</h2><p class="muted">Edit account details or remove eligible accounts.</p></div></div>
+        <div id="users-list" class="user-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="event-dialog">
+    <form id="event-form" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">EVENT DETAILS</p><h2 id="event-dialog-title">New event</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
+      <input type="hidden" name="id">
+      <label>Event name<input name="name" required maxlength="120"></label>
+      <label>Venue<input name="venue" required maxlength="120"></label>
+      <div class="form-row">
+        <label>Date<input name="eventDate" type="date" required></label>
+        <label>Total seats<input name="totalSeats" type="number" min="1" required></label>
+      </div>
+      <label>Ticket price<input name="ticketPrice" type="number" min="0.01" step="0.01" required></label>
+      <p class="muted small">Seat counts cannot be reduced below seats already booked.</p>
+      <div class="button-row"><button type="button" class="button secondary" id="cancel-event">Cancel</button><button type="submit" class="button primary">Save event</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

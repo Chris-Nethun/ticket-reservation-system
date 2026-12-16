@@ -42,4 +42,6 @@ public class Event {
     @Positive
     private BigDecimal ticketPrice;
 
+    private String organizerId;
+
 }

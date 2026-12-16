@@ -18,12 +18,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ApiException.class)
     public ResponseEntity<ErrorResponse> handleApiException(ApiException ex, HttpServletRequest request) {
         ErrorResponse response = new ErrorResponse(
-                HttpStatus.BAD_REQUEST.value(),
+                ex.getStatus().value(),
                 ex.getMessage(),
                 request.getRequestURI(),
                 LocalDateTime.now()
         );
-        return ResponseEntity.badRequest().body(response);
+        return ResponseEntity.status(ex.getStatus()).body(response);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
