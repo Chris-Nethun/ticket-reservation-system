@@ -251,13 +251,35 @@
     const editId = event.target.closest('[data-edit]')?.dataset.edit;
     const deleteId = event.target.closest('[data-delete-event]')?.dataset.deleteEvent;
     if (bookId) {
-      const seats = Number(window.prompt('How many seats? Choose between 1 and 10.', '2'));
-      if (!Number.isInteger(seats) || seats < 1 || seats > 10) return;
+      const input = window.prompt('How many seats? Choose between 1 and 10.', '2');
+      if (input === null) return;
+      const seats = Number(input);
+      if (!Number.isInteger(seats) || seats < 1) {
+        window.alert('Enter a whole number of at least 1 seat.');
+        return;
+      }
+      const selectedEvent = state.events.find(item => item.id === bookId);
+      if (selectedEvent && seats > selectedEvent.availableSeats) {
+        const message = `Only ${selectedEvent.availableSeats} seat${selectedEvent.availableSeats === 1 ? ' is' : 's are'} available.`;
+        window.alert(message);
+        showNotice(message, true);
+        return;
+      }
+      if (seats > 10) {
+        window.alert('You can book at most 10 seats per reservation.');
+        return;
+      }
       try {
         await api('/api/reservations', { method: 'POST', body: { eventId: bookId, seats } });
         await loadEvents();
         showNotice('Reservation confirmed.');
-      } catch (error) { showNotice(error.message, true); }
+      } catch (error) {
+        const message = error.message.includes('Not enough seats available')
+          ? 'Those seats were just taken. Refresh the events and choose fewer seats.'
+          : error.message;
+        window.alert(message);
+        showNotice(message, true);
+      }
     }
     if (editId) {
       const item = state.events.find(value => value.id === editId);
